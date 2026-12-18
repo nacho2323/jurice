@@ -113,7 +113,7 @@ export function Header() {
           href="#contacto"
           aria-current={active === 'contacto' ? 'location' : undefined}
         >
-          Contacto <ArrowUpRight size={18} aria-hidden="true" />
+          Hacer una consulta <ArrowUpRight size={18} aria-hidden="true" />
         </a>
         <button
           className="menu-toggle"
@@ -159,7 +159,7 @@ export function Hero({ onConsult }: { onConsult: MouseEventHandler<HTMLButtonEle
         <p>Un equipo de abogados en Mendoza para acompañarte con claridad y cercanía en cada paso.</p>
         <div className="hero-actions">
           <button className="button button-gold" onClick={onConsult}>
-            Preparar mi consulta <ArrowUpRight aria-hidden="true" size={21} />
+            Hacer una consulta <ArrowUpRight aria-hidden="true" size={21} />
           </button>
           <a className="text-link" href="#areas">
             Ver áreas <ArrowDown aria-hidden="true" size={18} />
@@ -169,3 +169,6 @@ export function Hero({ onConsult }: { onConsult: MouseEventHandler<HTMLButtonEle
     </section>
   )
 }
+
+
+

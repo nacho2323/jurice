@@ -1,13 +1,15 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import * as Accordion from '@radix-ui/react-accordion'
 import * as Tabs from '@radix-ui/react-tabs'
-import { ArrowUp, ArrowUpRight, ArrowRight, GraduationCap, MapPin, Plus } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, ArrowRight, GraduationCap, Plus } from 'lucide-react'
 import { Header, Hero, Logo } from './Masthead'
-import { areas, campusTopic, generalTopic, mapUrl, principles, proposals } from './content'
+import { areas, campusTopic, generalTopic, mapUrl, officeAddress, instagramUrl, principles, proposals } from './content'
 import { Draft } from './Draft'
 import { Consultation } from './Consultation'
 import { Team } from './Team'
 import { Workflow } from './Workflow'
+import { WhatsAppButton } from './WhatsAppButton'
+import { GoogleReviews } from './GoogleReviews'
 
 type ConsultProps = { onConsult: (event: MouseEvent<HTMLButtonElement>, topic?: string) => void }
 
@@ -15,7 +17,7 @@ function Practice({ onConsult }: ConsultProps) {
   return (
     <section id="areas" aria-labelledby="practice-heading" className="wrap practice">
       <div className="section-head">
-        <h2 id="practice-heading">Áreas de práctica</h2>
+        <h2 id="practice-heading">En qué podemos ayudarte</h2>
         <button className="text-link" onClick={(event) => onConsult(event, generalTopic)}>
           ¿No sabés por dónde empezar? <ArrowUpRight aria-hidden="true" size={19} />
         </button>
@@ -35,7 +37,7 @@ function Practice({ onConsult }: ConsultProps) {
               <h3>{name}</h3>
               <p>{description}</p>
               <button className="text-link" onClick={(event) => onConsult(event, name)}>
-                Preparar mi consulta <ArrowUpRight aria-hidden="true" size={18} />
+                Hacer una consulta <ArrowUpRight aria-hidden="true" size={18} />
               </button>
             </div>
             <div className="example">
@@ -58,7 +60,7 @@ function Studio() {
     <section className="studio" id="estudio" aria-label="El estudio">
       <div className="wrap studio-inner">
         <div className="studio-copy">
-          <h2>Entender lo que pasa es el primer paso.</h2>
+          <h2>El cliente es nuestra prioridad.</h2>
           <p>
             En Jurise creemos que el derecho tiene que poder explicarse con claridad. Somos un equipo que
             escucha, orienta y acompaña a las personas en situaciones reales.
@@ -149,16 +151,42 @@ function Contact({ onConsult }: ConsultProps) {
             formulario no lo envía al estudio.
           </p>
           <button className="button button-gold" onClick={onConsult}>
-            Preparar mi consulta <ArrowUpRight size={20} aria-hidden="true" />
+            Hacer una consulta <ArrowUpRight size={20} aria-hidden="true" />
           </button>
         </div>
         <div className="location">
-          <MapPin size={33} aria-hidden="true" strokeWidth={1.5} />
-          <h3>Jurise Abogados</h3>
-          <p>Mendoza, Argentina</p>
-          <a className="text-link" href={mapUrl} target="_blank" rel="noreferrer">
-            Ver ubicación en Google Maps <ArrowUpRight size={19} aria-hidden="true" />
-          </a>
+          <p className="location-label">Dirección</p>
+          <p>{officeAddress}</p>
+          <div className="location-map-wrap">
+            <iframe
+              className="location-map"
+              title="Ubicación de Jurise Abogados en Google Maps"
+              src="https://www.google.com/maps?q=-32.979835,-68.857878&z=16&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <a
+              className="location-map-link"
+              href={mapUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Abrir la ubicación de Jurise Abogados en Google Maps"
+            />
+          </div>
+          <GoogleReviews />
+          <div className="location-actions">
+            <a className="text-link location-directions" href={mapUrl} target="_blank" rel="noreferrer">
+              Cómo llegar <ArrowUpRight size={19} aria-hidden="true" />
+            </a>
+            <a className="text-link social-link" href={instagramUrl} target="_blank" rel="noreferrer">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+              </svg>
+              Instagram de Jurise
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -212,7 +240,11 @@ export function App() {
           </a>
         </div>
       </footer>
+      <WhatsAppButton />
       <Consultation open={open} onOpenChange={setOpen} initialTopic={topic} />
     </>
   )
 }
+
+
+

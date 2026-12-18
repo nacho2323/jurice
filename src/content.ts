@@ -1,6 +1,9 @@
 import { BriefcaseBusiness, Building2, Landmark, Scale, ScrollText } from 'lucide-react'
 
 export const mapUrl = 'https://www.google.com/maps/place/Jurise+Abogados/@-32.979835,-68.857878,880m/'
+export const officeAddress = 'VistaPueblo, Edificio Alvear, San Martín 6371, Carrodilla, Mendoza'
+export const instagramUrl = 'https://www.instagram.com/juriseabogados/'
+export const whatsappUrl = 'https://wa.me/5492612791980?text=Hola%2C%20quisiera%20hacer%20una%20consulta.'
 
 export const navigation = [
   { id: 'areas', label: 'Áreas de práctica' },
@@ -54,9 +57,9 @@ export const areas = [
 ]
 
 export const principles = [
-  ['Escucha', 'Primero entendemos tu situación.'],
-  ['Claridad', 'Te explicamos las opciones en palabras simples.'],
-  ['Acompañamiento', 'Estamos presentes durante el proceso.'],
+  ['Escucha activa', 'Nos tomamos el tiempo para comprender tu situación.'],
+  ['Comunicación directa', 'Hablamos claro y a tiempo, sin vueltas.'],
+  ['Acompañamiento', 'Te explicamos los pasos y estamos presentes durante el proceso.'],
 ]
 
 export const workflow = [
@@ -83,3 +86,5 @@ export const proposals = {
   campus: '¿A quién está dirigido el Campus Virtual?',
   formacion: 'El Campus ofrece talleres para quienes buscan entender cómo se aplica el derecho en situaciones cotidianas.',
 }
+
+
