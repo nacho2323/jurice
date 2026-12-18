@@ -1,0 +1,237 @@
+.consult-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: rgb(17 36 55 / 68%);
+}
+
+.consult-panel {
+  width: min(100%, 34rem);
+  margin: auto;
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.45 var(--sans);
+  overflow-wrap: anywhere;
+  box-shadow: 0 20px 64px rgb(10 32 49 / 24%);
+}
+
+.consult-head,
+.consult-progress,
+.consult-actions,
+.consult-topics button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.consult-head {
+  align-items: flex-start;
+}
+
+.consult-title {
+  margin: 0;
+  color: var(--blue);
+  font: 480 clamp(1.45rem, 4vw, 2rem)/1.2 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.consult-panel button,
+.consult-map {
+  min-height: 44px;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  color: var(--blue);
+  font: 600 1rem/1.35 var(--sans);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.consult-panel svg,
+.consult-close {
+  flex-shrink: 0;
+}
+
+.consult-panel .consult-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  margin: -7px -8px 0 0;
+  border-radius: 50%;
+}
+
+.consult-progress {
+  margin: 16px 0 24px;
+  color: var(--blue);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.consult-progress span {
+  display: block;
+  flex: 1;
+  height: 3px;
+  background: var(--sand);
+}
+
+.consult-progress span span {
+  transform-origin: left;
+  background: var(--blue);
+}
+
+.consult-topics {
+  border-top: 1px solid var(--sand);
+}
+
+.consult-topics button {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--sand);
+  text-align: left;
+}
+
+.consult-topics .consult-general {
+  padding-inline: .8rem;
+  border: none;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--sand) 50%, var(--paper));
+  margin-top: .8rem;
+}
+.consult-example { margin-block: -.65rem; }
+.consult-example summary {
+  cursor: pointer;
+  align-content: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-weight: 600;
+}
+.consult-example p { font-size: 1rem; padding: .25rem 0 .875rem; line-height: 1.7; }
+
+.consult-form,
+.consult-summary,
+.consult-form label {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.consult-form label {
+  font-weight: 600;
+  gap: 8px;
+}
+
+.consult-instruction { font-size: .94rem; color: var(--muted); }
+.consult-instruction[role="alert"] { color: var(--error); font-weight: 600; }
+.consult-panel textarea[aria-invalid="true"] { border-color: var(--error); }
+.discard-actions { margin-top: 1.5rem; }
+
+.consult-panel textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 5rem;
+  max-height: 45dvh;
+  padding: 12px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--field-edge);
+  border-radius: 7px;
+  font: 400 1rem/1.5 var(--sans);
+  caret-color: var(--blue);
+}
+
+.consult-panel :is(button, a, textarea):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  scroll-margin-block: 10px;
+}
+
+.consult-actions {
+  flex-wrap: wrap;
+}
+
+.consult-actions button,
+.consult-map {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.consult-actions .consult-primary {
+  min-height: 48px;
+  padding: 12px clamp(12px, 4vw, 20px);
+  background: var(--blue);
+  color: var(--paper);
+  border-radius: 7px;
+}
+
+.consult-summary [role='status']:empty {
+  display: none;
+}
+
+.consult-map {
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.consult-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 24px 0 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.consult-privacy svg {
+  margin-top: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .consult-close:hover,
+  .consult-topics button:hover {
+    background: color-mix(in srgb, var(--sand) 48%, var(--paper));
+  }
+
+  .consult-primary:hover {
+    background: var(--ink);
+  }
+
+  .consult-back:hover,
+  .consult-map:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .consult-overlay[data-state='open'] {
+    animation: consult-reveal 180ms var(--ease-out);
+  }
+
+  .consult-progress span span,
+  .consult-panel button {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .consult-panel button:active {
+    transform: scale(0.98);
+  }
+}
+
+@keyframes consult-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
